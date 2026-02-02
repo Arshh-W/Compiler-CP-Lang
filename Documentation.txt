@@ -24,9 +24,11 @@ Quite good for quick overview and helped me visualize an overview and get basic 
 For the Compiler's frontend: 
 1.) A Parser:It reads the source code, produces parsed trees(Yes the abstract structure trees), 
 which defines the memory representation of the source code. 
+    i.) Lexer 
+    ii.) ast(abstract structure tree)
 2.) I'll need to build a Semantic Analyzer: It will extract the Semantic Info from the parse code 
 performs type checks, name resolutions and basically analyzing if there are any errors and handles them.
-
+    
 3.) IR Generator: It transforms the parse tree into Intermediate Representation. (I'll use LLVM for this
 to make this project actually doable)
 
