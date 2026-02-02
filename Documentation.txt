@@ -1,0 +1,39 @@
+I must have really gone fully insane now. Starting a project this advanced and time taking during
+my exams! It has a very steep learning curve, and ngl I don't know much. 
+So, to sum up what all I understand about a compiler can be made- 
+1.) I need a set of rules and instructions(Grammer) for my language( I should go with a small-domain specific)
+language to make it doable, then I need to build a Parser which understands this strcuture. 
+
+2.) I need to work with confusing and crazy structure trees for the flow of control
+3.) Understand how stacks and heaps work in memory to execute processes.
+4.) Learn LLVM setup for being the backend of my compiler and language. 
+
+02-Feb-2026
+Today's goal- Decide on what kind of language I'm going to build.
+              Research LLVM and other tools I'll need to make it doable 
+              Understand how a parser works, and how can I get started on one. 
+
+Okay, so I found a pretty good guide on how compilers work and are made. 
+It's not too detailed, and they built it via Rust, so it provides the right kind of guidance
+Where I don't take the easy way out, and actually put in hours and hours of structuring, logic and 
+learning how to write tests. I'll also learn to implement good git practices while doing so. 
+
+As for the guide, I'm going to follow this one: https://blog.sylver.dev/series/build-a-compiler-from-scratch
+Quite good for quick overview and helped me visualize an overview and get basic idea of what all I need to make! 
+
+For the Compiler's frontend: 
+1.) A Parser:It reads the source code, produces parsed trees(Yes the abstract structure trees), 
+which defines the memory representation of the source code. 
+2.) I'll need to build a Semantic Analyzer: It will extract the Semantic Info from the parse code 
+performs type checks, name resolutions and basically analyzing if there are any errors and handles them.
+
+3.) IR Generator: It transforms the parse tree into Intermediate Representation. (I'll use LLVM for this
+to make this project actually doable)
+
+For the Compiler's backend: 
+4.) Optimizer : Various optimizations on the IR to improve performance of the generated object code.
+5.) Code Generator: It generates the final assembly code from the optimised IR
+
+The Flow of Control of data happens from 1 to 5. Input being the source code in my language, and output of 5 being 
+the assembly object code. 
+
