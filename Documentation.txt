@@ -39,3 +39,5 @@ For the Compiler's backend:
 The Flow of Control of data happens from 1 to 5. Input being the source code in my language, and output of 5 being 
 the assembly object code. 
 
+04-02-2026
+I'll be starting with the lexer today. I think an enum class of all tokens, then a basic switch case for assinging them should be good enough for now
