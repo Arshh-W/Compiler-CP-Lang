@@ -1,5 +1,6 @@
 #include <iostream>
 #include <string>
+#include <map>
 
 struct Token{//let's define all the token types
     enum class Type{
@@ -44,12 +45,67 @@ struct Token{//let's define all the token types
 
     };
 }
-class Lexer{
-    Lexer(std::string_view source) 
-        : source(source), start(0), current(0), line(1) {
-        initializeKeywords();
+class Lexer {
+public:
+    Lexer(std::string_view source);
+    Token scanToken();
+
+private:
+    // Helper functions 
+    char advance(){
+        return source[current++];
     }
-    private:
-    //gotta make functions for the lexer here now.
-}
+    bool isAtEnd(){
+        return current>=source.length();
+    }
+    char peek(){
+        if(isAtEnd()){
+            return '\0';
+        }
+        else{
+        return source[current];
+        }
+    }
+    char peekNext(){
+        return source[current+1];
+    }
+    bool match(char expected){
+        if(isAtEnd){
+            return false;
+        }
+        else if(peek()==expected)return true;
+        else return false;
+    }
+    bool isAlphaNumeric(char c){
+        if(c.isalnum())return true;
+        else false;
+    }
+    Token identifier(){
+        while(isAlphaNumeric(peek())||peek()=='_'){
+            curr_token+=advance();
+        }
+        source.substr(start, current-start);
+        //here I can do the map check logic to assign Token::type
+    }
+    Token number(){
+        int num=0;
+        while(peek().isdigit()){
+            int num=num*10+ digit;
+        }
+        makeToken(IntLiteral);
+    }
+    void skipWhitespace(){
+        while(peek()==' '){
+            advance();
+        }
+    }
+    Token makeToken(Token::Type type);
+    // Data
+    std::string_view source;
+    size_t start;
+    size_t current;
+    int line;
+    unordered_map<string_view, Token::Type> keywords;
+};
+   
 
