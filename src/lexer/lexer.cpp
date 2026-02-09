@@ -134,6 +134,13 @@ public:
         else if(std::isdigit(c)){
             return number();
         }
+        //getting a string literal
+        else if(c == '"'){
+            return string('"');
+        }
+        else if(c == '\''){
+            return string('\'');
+        }
         //other possible tokens managed with a switch case
         else{
             switch(c){
@@ -253,6 +260,59 @@ private:
             advance(); 
         }
         return makeToken(Token::Type::IntLiteral);
+    }
+    Token string(){
+        // The opening quote was already consumed
+        return string_impl();
+    }
+    Token string(char quote){
+        // The opening quote was already consumed by scanToken
+        while(peek() != quote && !isAtEnd()) {
+            if(peek() == '\\') {
+                advance(); // Skip the backslash
+                if(!isAtEnd()) {
+                    advance(); // Skip the escaped character
+                }
+            } else {
+                if(peek() == '\n') {
+                    line++;
+                }
+                advance();
+            }
+        }
+        
+        if(isAtEnd()){
+            std::cerr << "Unterminated string at line " << line << std::endl;
+            return makeToken(Token::Type::END_OF_FILE);
+        }
+        
+        advance(); // Consume the closing quote
+        return makeToken(Token::Type::StringLiteral);
+    }
+    Token string_impl(){
+        // This is not used anymore, kept for compatibility
+        char quote = '"';
+        while(peek() != quote && !isAtEnd()) {
+            if(peek() == '\\') {
+                advance();
+                if(!isAtEnd()) {
+                    advance();
+                }
+            } else {
+                if(peek() == '\n') {
+                    line++;
+                }
+                advance();
+            }
+        }
+        
+        if(isAtEnd()){
+            std::cerr << "Unterminated string at line " << line << std::endl;
+            return makeToken(Token::Type::END_OF_FILE);
+        }
+        
+        advance();
+        return makeToken(Token::Type::StringLiteral);
     }
     void skipWhitespace(){
         while(peek()==' '||peek()=='\t'||peek()=='\n'){
