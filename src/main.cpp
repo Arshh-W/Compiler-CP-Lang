@@ -3,6 +3,7 @@
 #include <string>
 #include <vector>
 #include "lexer/lexer.cpp"
+#include "ast/ast.cpp"
 using namespace std;
 int main(){
     cout << "Hellooo I'm CP-Lang-Compiler" << endl;
@@ -37,15 +38,18 @@ int main(){
 
     cout << "\n--- Lexical Analysis Complete. Total Tokens: " << tokens.size() << " ---\n" << endl;
 
+    cout << "\n--- Abstract Syntax Tree ---\n" << endl;
+    ast::Parser parser(tokens);
+    ast::Program program = parser.parse();
+    program.print(cout);
 
-
-    //parser
-
-
-
-    //AST-semantic check
-
-
+    if (!parser.errors().empty()) {
+        cerr << "\n--- Parse Errors ---\n";
+        for (const string& error : parser.errors()) {
+            cerr << error << endl;
+        }
+        return 1;
+    }
 
     //LLVM integration
 

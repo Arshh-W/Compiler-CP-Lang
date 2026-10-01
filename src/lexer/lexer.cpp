@@ -3,11 +3,12 @@
 #include <map>
 #include <unordered_map>
 #include <cctype>
+#include <string_view>
 
 struct Token{//let's define all the token types
     enum class Type{
         //Structure
-        END_OF_FILE, Identifier, Constant,
+        END_OF_FILE, Invalid, Identifier, Constant,
         //Keywords
         
         //datatypes
@@ -63,6 +64,7 @@ inline std::string tokenTypeToString(Token::Type type) {
     switch(type) {
         // Structure
         case Token::Type::END_OF_FILE: return "END_OF_FILE";
+        case Token::Type::Invalid: return "Invalid";
         case Token::Type::Identifier: return "Identifier";
         case Token::Type::Constant: return "Constant";
         
@@ -127,11 +129,11 @@ public:
 
         char c=advance();
         //getting an identifier or a keyword
-        if(std::isalpha(c)||c=='_'){
+        if(std::isalpha(static_cast<unsigned char>(c))||c=='_'){
             return identifier();
         }
         //getting a number idenfifier   
-        else if(std::isdigit(c)){
+        else if(std::isdigit(static_cast<unsigned char>(c))){
             return number();
         }
         //getting a string literal
@@ -191,14 +193,13 @@ public:
                     }
                     else{
                         std::cerr<<"Unexpected character: "<<"!"<<" at line "<<line<<std::endl;
-                        return makeToken(Token::Type::END_OF_FILE);
+                        return makeToken(Token::Type::Invalid);
                     }
                 default:
                     std::cerr<<"Unexpected character: "<<c<<" at line "<<line<<std::endl;
-                    break;
+                    return makeToken(Token::Type::Invalid);
             }
         }
-        return makeToken(Token::Type::END_OF_FILE);
     }
     
     // printing to help in debugging for now, I'll remove this later
@@ -225,6 +226,9 @@ private:
         }
     }
     char peekNext(){
+        if (current + 1 >= source.length()) {
+            return '\0';
+        }
         return source[current+1];
     }
     bool match(char expected){
@@ -238,10 +242,10 @@ private:
         else return false;
     }
     bool isAlphaNumeric(char c){
-        return std::isalnum(c);
+        return std::isalnum(static_cast<unsigned char>(c));
     }
     bool isDigit(char c){
-        return std::isdigit(c);
+        return std::isdigit(static_cast<unsigned char>(c));
     }
     Token identifier(){
         while(isAlphaNumeric(peek())||peek()=='_'){
@@ -315,13 +319,20 @@ private:
         return makeToken(Token::Type::StringLiteral);
     }
     void skipWhitespace(){
-        while(peek()==' '||peek()=='\t'||peek()=='\n'){
-            if(peek()=='\n'){
-                line++;
+        while(true){
+            if(peek()==' '||peek()=='\t'||peek()=='\r'||peek()=='\n'){
+                if(peek()=='\n'){
+                    line++;
+                }
                 advance();
             }
+            else if(peek()=='/' && peekNext()=='/'){
+                while(peek()!='\n' && !isAtEnd()){
+                    advance();
+                }
+            }
             else{
-            advance();
+                break;
             }
         }
     }
